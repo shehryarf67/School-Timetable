@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Classes</h2>
+
+<form method="POST" class="mb-4">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.room.label(class="form-label") }}
+        {{ form.room(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.subject_ids.label(class="form-label") }}
+        {{ form.subject_ids(class="form-select", multiple=True) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.slot_id.label(class="form-label") }}
+        {{ form.slot_id(class="form-select") }}
+    </div>
+
+    {{ form.submit(class="btn btn-success") }}
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Class</th>
+            <th>Room</th>
+            <th>Subjects</th>
+            <th style="width: 160px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for class_ in classes.items %}
+        <tr>
+            <td>{{ loop.index + (classes.page - 1) * classes.per_page }}</td>
+            <td>{{ class_.name }}</td>
+            <td>{{ class_.room }}</td>
+            <td>
+                {% if class_.subjects %}
+                {% for s in class_.subjects %}
+                {{ s.name }}
+                {% if s.teachers and s.teachers|length > 0 %}
+                (
+                {% for t in s.teachers %}
+                {{ t.name }}{% if not loop.last %}, {% endif %}
+                {% endfor %}
+                )
+                {% else %}
+                (No teachers)
+                {% endif %}
+                {% if not loop.last %}<br>{% endif %}
+                {% endfor %}
+                {% else %}
+                <span class="text-muted">No subjects</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('class_routes.update_class', id=class_.id, page=classes.page, sort=sort, dir=dir) }}"
+                    class="btn btn-outline-dark btn-sm mx-1">Update</a>
+
+                <a href="{{ url_for('class_routes.delete_class', id=class_.id, page=classes.page, sort=sort, dir=dir) }}"
+                    class="btn btn-outline-dark btn-sm mx-1" onclick="return confirm('Delete this class?')">Delete</a>
+
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="d-flex gap-2 mb-3">
+    {% set next_dir_name = 'desc' if dir == 'asc' and sort == 'name' else 'asc' %}
+    <a class="btn btn-outline-primary btn-sm"
+        href="{{ url_for('class_routes.show_classes', page=1, sort='name', dir=next_dir_name) }}">
+        Sort by Class ({{ 'A→Z' if next_dir_name == 'asc' else 'Z→A' }})
+    </a>
+
+    {% set next_dir_room = 'desc' if dir == 'asc' and sort == 'room' else 'asc' %}
+    <a class="btn btn-outline-primary btn-sm"
+        href="{{ url_for('class_routes.show_classes', page=1, sort='room', dir=next_dir_room) }}">
+        Sort by Room ({{ 'A→Z' if next_dir_room == 'asc' else 'Z→A' }})
+    </a>
+</div>
+
+<nav aria-label="Classes pagination">
+    <ul class="pagination justify-content-center my-3">
+        {% if classes.has_prev %}
+        <li class="page-item">
+            <a class="page-link"
+                href="{{ url_for('class_routes.show_classes', page=1, sort=sort, dir=dir) }}">&laquo;</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link"
+                href="{{ url_for('class_routes.show_classes', page=classes.prev_num, sort=sort, dir=dir) }}">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+
+        {% for p in range(1, classes.pages + 1) %}
+        <li class="page-item {% if p == classes.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('class_routes.show_classes', page=p, sort=sort, dir=dir) }}">{{ p
+                }}</a>
+        </li>
+        {% endfor %}
+
+        {% if classes.has_next %}
+        <li class="page-item">
+            <a class="page-link"
+                href="{{ url_for('class_routes.show_classes', page=classes.next_num, sort=sort, dir=dir) }}">Next</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link"
+                href="{{ url_for('class_routes.show_classes', page=classes.pages, sort=sort, dir=dir) }}">&raquo;</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+        <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+        {% endif %}
+    </ul>
+</nav>
+
+{% endblock %}

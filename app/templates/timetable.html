@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="my-4">Full Timetable</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Class</th>
+            <th>Room</th>
+            <th>Subjects & Teachers</th>
+            <th>Time Slot</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cls in classes %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ cls.name }}</td>
+            <td>{{ cls.room }}</td>
+            <td>
+                <ul class="mb-0">
+                    {% for subject in cls.subjects %}
+                    <li>
+                        {{ subject.name }}
+                        {% if subject.teachers and subject.teachers|length > 0 %}
+                            (
+                            {% for t in subject.teachers %}
+                                {{ t.name }}{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                            )
+                        {% else %}
+                            (No teachers)
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </td>
+            <td>
+                {% if cls.timeslot %}
+                    {{ cls.timeslot.start_time.strftime('%I:%M %p') }} - {{ cls.timeslot.end_time.strftime('%I:%M %p') }}
+                {% else %}
+                    Not Assigned
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Subject</h2>
+
+<form method="POST" class="mb-4">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.teacher_ids.label(class="form-label") }}
+        {{ form.teacher_ids(class="form-select", multiple=True) }}
+    </div>
+
+    {{ form.submit(class="btn btn-primary") }}
+    <a href="{{ url_for('subject_route.show_subjects', page=page, search=search) }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}

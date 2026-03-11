@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center my-5">
+    <h1 class="animate__animated animate__fadeInDown">Welcome to the Timetable Management System</h1>
+    <p class="lead animate__animated animate__fadeInUp animate__delay-1s">
+        Manage teachers, subjects, classes and view the full timetable.
+    </p>
+    <a href="/timetable" id="timetableBtn" class="btn btn-primary btn-lg mt-4" style="opacity: 0;">View Timetable</a>
+</div>
+
+<div class="text-center mb-3">
+    <a href="/teachers" class="btn btn-outline-dark mx-2 menu-btn" style="opacity: 0;">Teachers</a>
+    <a href="/subjects" class="btn btn-outline-dark mx-2 menu-btn" style="opacity: 0;">Subjects</a>
+    <a href="/classes" class="btn btn-outline-dark mx-2 menu-btn" style="opacity: 0;">Classes</a>
+</div>
+
+<script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const timetableBtn = document.getElementById("timetableBtn");
+        timetableBtn.style.transition = "opacity 1s ease-in-out";
+        timetableBtn.style.opacity = 1;
+
+        const menuButtons = document.querySelectorAll(".menu-btn");
+        menuButtons.forEach((btn, index) => {
+            setTimeout(() => {
+                btn.style.transition = "opacity 0.8s ease";
+                btn.style.opacity = 1;
+            }, 500 + index * 300); 
+        });
+    });
+</script>
+{% endblock %}

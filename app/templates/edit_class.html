@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Class</h2>
+
+<form method="POST" class="mb-4">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.room.label(class="form-label") }}
+        {{ form.room(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.subject_ids.label(class="form-label") }}
+        {{ form.subject_ids(class="form-select", multiple=True) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.slot_id.label(class="form-label") }}
+        {{ form.slot_id(class="form-select") }}
+    </div>
+
+    {{ form.submit(class="btn btn-primary") }}
+    <a href="{{ url_for('class_routes.show_classes') }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}
